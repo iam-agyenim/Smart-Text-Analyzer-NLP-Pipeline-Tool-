@@ -19,9 +19,6 @@ Text-Analyzer/
   text_processor.py  process_text(): the cleaning steps
 ```
 
-(The repo also contains a committed `venv/` folder and a `__pycache__`
-file, which should not be in git.)
-
 ## What `process_text` is meant to return
 
 | Key | Meant to be |
