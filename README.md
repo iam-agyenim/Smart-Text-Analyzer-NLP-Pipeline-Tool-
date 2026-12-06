@@ -1,145 +1,62 @@
-# Smart-Text-Analyzer-NLP-Pipeline-Tool-
+# Smart Text Analyzer
 
-A lightweight Natural Language Processing (NLP) project that takes raw text input and processes it through a full preprocessing pipeline including tokenization, stopword removal, stemming, and regex-based pattern extraction.
+A small command-line NLP exercise: type a paragraph, and `text_processor.py`
+lowercases it, removes punctuation and stopwords, tokenises it with NLTK and
+stems the words with the Porter stemmer.
 
-This project demonstrates fundamental NLP concepts using Python and NLTK.
+**Status: unfinished, and it does not run yet** (see Known problems). The
+work was done on 1 July 2026 in four small pull requests (stopwords, README,
+corrections, then tokenising and stemming).
 
----
+`TODO(you):` say what this was for (course, practice) and whether you plan
+to finish it.
 
-## Features
+## What is in the repo
 
-* Text cleaning and normalization
-* Tokenization using NLTK
-* Stopword removal
-* Word stemming (Porter Stemmer)
-* Regex-based pattern extraction (emails, numbers, URLs)
-* Simple command-line interface
-
----
-
-## Project Structure
-
-```text
-Smart-Text-Analyzer/
-│
-├── main.py                  # Entry point of the application
-├── text_processor.py       # NLP preprocessing pipeline
-├── regex_extractor.py      # Regex pattern extraction
-├── sentiment.py            # (Optional) sentiment analysis module
-├── utils.py                # Helper functions
-├── requirements.txt        # Dependencies
-├── README.md               # Project documentation
-└── .gitignore
+```
+Text-Analyzer/
+  main.py            downloads NLTK data, reads a paragraph, prints the result
+  text_processor.py  process_text(): the cleaning steps
 ```
 
----
+## What `process_text` is meant to return
 
-##  Installation
+| Key | Meant to be |
+|---|---|
+| `Cleaned text` | lowercase, only letters and spaces (`re.sub(r"[^a-z\s]", "", text)`) |
+| `Filtered text` | the text without NLTK English stopwords |
+| `Token` | NLTK word tokens |
+| `Stemmed words` | Porter stems of the words |
 
-### 1. Clone the repository
+## Run it
 
 ```bash
-git clone https://github.com/iam-agyenim/Smart-Text-Analyzer-NLP-Pipeline-Tool-
-cd Smart-Text-Analyzer
-```
-
-### 2. Create virtual environment
-
-```bash
-python3 -m venv venv
-source venv/bin/activate   # Mac/Linux
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Download NLTK resources
-
-```python
-import nltk
-nltk.download("stopwords")
-nltk.download("punkt")
-```
-
----
-
-##  Usage
-
-Run the program:
-
-```bash
+cd Text-Analyzer
+python3 -m venv .venv && source .venv/bin/activate
+pip install nltk
 python main.py
 ```
 
-Enter a paragraph when prompted:
+## Known problems
 
-```text
-Enter your paragraph here: Artificial Intelligence is changing the world...
-```
+Found by reading the code:
 
----
+1. **Import typo:** `from nltk.tokenize import word_tonkenize` should be
+   `word_tokenize`. Python raises an `ImportError` as soon as
+   `process_text` is called, so nothing after it runs.
+2. **`token = print(...)`:** `print` returns `None`, so `Token` is always
+   `None`.
+3. **Stopwords are removed from the original text**, not from
+   `cleaned_text`, so punctuation is still attached ("world." is not
+   matched as "world").
+4. **Stemming loops over characters:** `for word in stopped_words` walks
+   through a string one letter at a time, and `stem` keeps only the last
+   one, so `Stemmed words` is a single letter.
 
-##  Example Output
+## Planned
 
-```text
-Cleaned Text: artificial intelligence changing world enabling machines learn data
-Tokens: ['artificial', 'intelligence', 'changing', 'world']
-Stemmed Words: ['artifici', 'intellig', 'chang', 'world']
-Extracted Emails: []
-Extracted Numbers: []
-```
+- Regex extraction of emails, numbers and URLs
+- Lemmatisation (WordNet) next to stemming
+- A `requirements.txt`
 
----
-
-##  Concepts Used
-
-* Natural Language Processing (NLP)
-* Tokenization
-* Stopword Removal
-* Stemming (Porter Stemmer)
-* Regular Expressions (Regex)
-* Python text processing
-
----
-
-##  Requirements
-
-* Python 3.8+
-* NLTK
-
-Install dependencies:
-
-```bash
-pip install nltk
-```
-
----
-
-##  Future Improvements
-
-* Add Lemmatization (WordNetLemmatizer)
-* Add Sentiment Analysis (VADER or ML model)
-* Add Streamlit web interface
-* Add TF-IDF keyword extraction
-* Support file uploads (.txt, .csv)
-
----
-
-##  Author
-
-Built by Richmond Agyenim-Boateng
-
----
-
-##  Why this project matters
-
-This project demonstrates the core building blocks of real-world NLP systems used in:
-
-* Chatbots
-* Search engines
-* AI assistants
-* Text classification systems
-
+`TODO(you):` if you used AI coding assistants on this, add the line "Built with help from AI coding assistants."
